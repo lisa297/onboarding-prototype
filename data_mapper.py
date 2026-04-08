@@ -1,5 +1,5 @@
 def map_json_to_standard(raw_json: dict) -> dict:
-    """ממיר JSON גולמי למבנה אחיד לשימוש ב-AI"""
+    """Converts raw JSON into a standardized structure for AI usage"""
     return {
         "business_name": raw_json.get("businessTitle", "") or raw_json.get("name", ""),
         "owner_name": raw_json.get("ownerName", "") or raw_json.get("owner", ""),

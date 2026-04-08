@@ -9,9 +9,9 @@ OPENAI_API_KEY = "YOUR_OPENAI_API_KEY"
 
 client = OpenAI(api_key=OPENAI_API_KEY)
 
-# ==========================
-# שליפת אתרים וטקסטים
-# ==========================
+# ===============
+# Fetch websites
+# ===============
 def get_business_sites(business_name):
     params = {
         "engine": "google",
@@ -39,17 +39,17 @@ def scrape_site(url):
         return ""
 
 # ==========================
-# שליחת טקסט ל-AI והפקת JSON
+# Send text to AI and extract JSON
 # ==========================
 def extract_business_data(business_name, text):
-    prompt = f"""יש לך מידע על עסק בשם {business_name}:  
+    prompt = f"""You have information about a business named {business_name}:  
 {text}  
-תוציא JSON עם: 
-- description (תיאור העסק) 
-- hours (שעות פעילות אם יש) 
-- reviews (3 חוות דעת אפשריות) 
-- services (שירותים עיקריים) 
-- name (שם העסק)"""
+Extract JSON with: 
+- description (business description) 
+- hours (working hours if available) 
+- reviews (3 possible reviews) 
+- services (main services) 
+- name (business name)"""
 
     response = client.chat.completions.create(
         model="gpt-4.1-mini",

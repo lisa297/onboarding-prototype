@@ -6,10 +6,10 @@ client = OpenAI(api_key=OPENAI_API_KEY)
 
 def generate_onboarding_script(business_data: dict) -> str:
     """יוצר תסריט Onboarding מוכן לשיחה"""
-    prompt = f"""אתה מומחה מכירות ושיחות Onboarding לעסקים מקומיים בישראל.  
+    prompt = f"""אתה מומחה מכירות ושיחות Onboarding.  
 📥 נתונים על העסק: {json.dumps(business_data, ensure_ascii=False, indent=2)}  
 
-🎯 צור תסריט שיחה:
+ צור תסריט שיחה:
 - פתיחה שמראה מחקר על העסק
 - אימות פרטים בצורה טבעית
 - שימוש בביקורות ליצירת אמון
@@ -17,7 +17,7 @@ def generate_onboarding_script(business_data: dict) -> str:
 - הסבר ערך האתר (אמינות + יותר פניות)
 - סגירה לפגישה / הדגמה
 
-🧠 הנחיות:
+הנחיות:
 - עברית
 - שיחה טבעית ולא רובוטית
 - אורך עד 2 דקות
